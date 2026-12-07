@@ -222,8 +222,19 @@ export function initMotion(signal) {
         var t = b.dataset.t;
         tps.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
         rows.forEach(function (r) { r.hidden = !(t === 'all' || r.dataset.t.split(' ').indexOf(t) > -1); });
+        if (fv) fv.textContent = b.textContent;
+        if (fb) fb.classList.toggle('set', t !== 'all');
+        closeMenu();
       });
     });
+    // the topics live in a small menu behind one Filter button
+    var fbox = pg.querySelector('.tfilter'), fb = fbox && fbox.querySelector('.tf-btn'), fv = fb && fb.querySelector('.tf-v'), fm = fbox && fbox.querySelector('.topics');
+    var closeMenu = function () { if (!fm || fm.hidden) return; fm.hidden = true; fb.setAttribute('aria-expanded', 'false'); fbox.classList.remove('open'); };
+    if (fb) {
+      fb.addEventListener('click', function () { var open = fm.hidden; fm.hidden = !open; fb.setAttribute('aria-expanded', open ? 'true' : 'false'); fbox.classList.toggle('open', open); });
+      document.addEventListener('click', function (e) { if (!fbox.contains(e.target)) closeMenu(); }, S);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMenu(); fb.focus(); } }, S);
+    }
   }
 
   // content fades in from the paper as you scroll, photographs develop out of white

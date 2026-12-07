@@ -29,6 +29,7 @@ export default config({
         mediumUrl: fields.url({ label: 'Link on Medium (optional)' }),
         drawing: fields.select({ label: 'Drawing', options: [{ label: 'Windmill', value: 'windmill' }, { label: 'None', value: 'none' }], defaultValue: 'none' }),
         caption: fields.text({ label: 'Caption under the drawing (optional)' }),
+        featured: fields.checkbox({ label: 'Pin as the highlighted piece', description: 'Shown big at the top of the notebook. Tick it on one piece only; if none is ticked, the newest piece is shown.', defaultValue: false }),
         content: fields.markdoc({ label: 'The piece', description: 'A line on its own with --- makes the small ornament. A quote block becomes the large pull quote.' }),
       },
     }),

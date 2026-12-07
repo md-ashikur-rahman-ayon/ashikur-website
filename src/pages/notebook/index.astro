@@ -9,6 +9,7 @@ import svg_leader from '../../svg/leader.svg?raw';
 import svg_mill from '../../svg/mill.svg?raw';
 const pieces = (await getCollection('notebook')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const latest = pieces[0];
+const feat = pieces.find((p) => p.data.featured) || latest;
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const month = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 const key = (t: string) => t.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-');
@@ -45,16 +46,16 @@ const ld = graph(baseGraph, {
 <p class="folio"><span class="fn">I</span><span class="ft">The latest</span></p>
 <div class="fgrid">
 <article class="sheet big">
-<p class="d">{fmt(latest.data.date)}</p>
-<p class="tag">{tagLine(latest.data.tags)}</p>
-<h2 id="ft-h">{latest.data.title}</h2>
-<p class="x">{latest.data.excerpt}</p>
-<div class="srow"><a class="btn dark" href={`/notebook/${latest.id}/`}>Read the piece</a><span class="rt">{latest.data.readingTime} minute read</span></div>
+<p class="d">{fmt(feat.data.date)}</p>
+<p class="tag">{tagLine(feat.data.tags)}</p>
+<h2 id="ft-h">{feat.data.title}</h2>
+<p class="x">{feat.data.excerpt}</p>
+<div class="srow"><a class="btn dark" href={`/notebook/${feat.id}/`}>Read the piece</a><span class="rt">{feat.data.readingTime} minute read</span></div>
 </article>
-{latest.data.drawing === 'windmill' && (
+{feat.data.drawing === 'windmill' && (
 <figure class="fart">
 <div class="vig2"><Fragment set:html={svg_mill} /></div>
-{latest.data.caption && <figcaption>{latest.data.caption}</figcaption>}
+{feat.data.caption && <figcaption>{feat.data.caption}</figcaption>}
 </figure>)}
 </div>
 </div>
@@ -65,9 +66,12 @@ const ld = graph(baseGraph, {
 <p class="folio"><span class="fn">II</span><span class="ft">Everything so far</span></p>
 <div class="ixhead">
 <h2 class="h2" id="ix-h">All the pages.</h2>
-<div class="topics" role="group" aria-label="Filter by topic">
-<button type="button" class="tp on" data-t="all" aria-pressed="true">All</button>
+<div class="tfilter">
+<button type="button" class="tf-btn" aria-expanded="false" aria-controls="tf-menu"><span class="tf-l">Filter</span><span class="tf-v">All topics</span><svg class="tf-c" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+<div class="topics" id="tf-menu" role="group" aria-label="Filter by topic" hidden>
+<button type="button" class="tp on" data-t="all" aria-pressed="true">All topics</button>
 {topics.map((t) => <button type="button" class="tp" data-t={key(t)} aria-pressed="false">{t}</button>)}
+</div>
 </div>
 </div>
 <div class="ixgrid">

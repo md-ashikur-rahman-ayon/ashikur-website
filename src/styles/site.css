@@ -977,3 +977,24 @@ html:not(.fl) .pg{--txt:'Newsreader fb geo','Newsreader fb tnr','Newsreader fb d
 .loader .ld-disc::before{animation:none}
 .loader{cursor:default}
 @media (prefers-reduced-motion: reduce){.loader.go .ld-disc{animation:none!important}}
+
+/* notebook: topics sit behind one Filter button */
+.tfilter{position:relative;justify-self:end;align-self:end}
+.tf-btn{display:inline-flex;align-items:center;gap:.7em;font:italic 500 max(14px,1.12cqw)/1 var(--txt);padding:.8em 1.3em;border-radius:99px;border:1px solid rgba(33,27,24,.5);background:none;color:var(--ink);cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease)}
+.tf-btn:hover,.tfilter.open .tf-btn{background:var(--ink);color:var(--paper)}
+.tf-l{opacity:.6}
+.tf-btn.set .tf-l{opacity:.6}
+.tf-c{width:.8em;height:.55em;transition:transform .3s var(--ease)}
+.tfilter.open .tf-c{transform:rotate(180deg)}
+.tfilter .topics{position:absolute;right:0;top:calc(100% + 10px);z-index:20;display:flex;flex-direction:column;align-items:stretch;gap:2px;min-width:max(220px,17cqw);max-height:60vh;overflow:auto;padding:8px;background:var(--sheet);border:1px solid rgba(33,27,24,.18);box-shadow:0 22px 40px -22px rgba(33,27,24,.5);margin:0}
+.tfilter .topics[hidden]{display:none}
+.tfilter .tp{border:0;border-radius:0;text-align:left;padding:.75em 1em;font-size:max(14px,1.05cqw)}
+.tfilter .tp:hover{background:rgba(33,27,24,.06);color:var(--ink)}
+.tfilter .tp.on:hover{background:var(--ink);color:var(--paper)}
+.tfilter .tp.on{background:var(--ink);color:var(--paper)}
+@container (max-width:640px){
+  .tfilter{justify-self:start;margin-top:20px}
+  .tfilter .topics{left:0;right:auto;min-width:220px}
+  .tfilter .tp{font-size:15px}
+}
+.idx .ixhead{position:relative;z-index:30}.tfilter.open{z-index:31}

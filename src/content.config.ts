@@ -15,6 +15,7 @@ const notebook = defineCollection({
     mediumUrl: z.string().nullish(),
     drawing: z.string().default('none'),
     caption: z.string().default(''),
+    featured: z.boolean().default(false),
   }),
 });
 

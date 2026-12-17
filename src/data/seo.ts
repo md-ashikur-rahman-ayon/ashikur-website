@@ -53,11 +53,8 @@ const eflow = {
 };
 const slsn = {
   '@type': 'NGO', '@id': id('slsn'), name: 'Sustainability & Life Sciences Network', alternateName: 'SLSN', url: 'https://slsn.community',
-  description: 'A youth-run science and sustainability network that brings olympiads to Bangladesh, sends students abroad to compete and works on local problems such as dengue.',
+  description: 'A youth-run science and sustainability network that brings olympiads to Bangladesh, including the Bangladesh Olympiad on Climate Change & Environmental Issues (BOCE), organised with Zero Competitions. It sends students abroad to compete and works on local problems such as dengue.',
   foundingDate: '2025-08', founder: { '@id': PERSON_ID }, areaServed: { '@type': 'Country', name: 'Bangladesh' },
-  subOrganization: [
-    { '@type': 'Event', name: 'Bangladesh Olympiad on Climate Change & Environmental Issues', alternateName: 'BOCE', organizer: [ref('slsn'), { '@type': 'Organization', name: 'Zero Competitions' }], location: { '@type': 'Country', name: 'Bangladesh' } },
-  ],
 };
 const bdoaa = { '@type': 'Organization', '@id': id('bdoaa'), name: 'Bangladesh Olympiad on Astronomy & Astrophysics', alternateName: 'BDOAA' };
 const uddhar = { '@type': 'NGO', '@id': id('uddhar'), name: 'Uddhar', alternateName: 'উদ্ধার', description: 'A volunteer group for flood rescue and relief in Bangladesh.' };
@@ -172,7 +169,7 @@ export const website = {
 };
 
 // everything that describes Ashik, for the pages about him
-export const personGraph = [website, person, PORTRAIT, rajshahi, raredev, safeshare, eflow, slsn, bdoaa, uddhar, school, ...research, ...travel];
+export const personGraph = [website, person, PORTRAIT, rajshahi, raredev, safeshare, eflow, slsn, bdoaa, uddhar, school, ...research];
 // the light version for article and list pages
 export const baseGraph = [website, person, PORTRAIT, rajshahi, raredev, safeshare, eflow, slsn, bdoaa, uddhar, school];
 

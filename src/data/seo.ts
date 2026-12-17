@@ -142,15 +142,42 @@ const research = [
   { '@type': 'CreativeWork', '@id': id('research-fire'), name: 'Early wildfire detection', about: 'Using satellite images, weather and environmental data to detect wildfires before they spread.', author: { '@id': PERSON_ID }, dateCreated: '2025-12', creativeWorkStatus: 'In progress', genre: 'Research' },
   { '@type': 'SoftwareApplication', '@id': id('quitora'), name: 'Quitora', description: 'Software to help prevent dengue in Bangladesh, built around a reward model. In development at SLSN.', creator: [ref('slsn'), { '@id': PERSON_ID }], applicationCategory: 'HealthApplication' },
 ];
-const ev = (k: string, name: string, startDate: string, place: string, country: string, extra: object = {}) => ({
-  '@type': 'Event', '@id': id(k), name, startDate, eventStatus: 'https://schema.org/EventScheduled',
-  location: { '@type': 'Place', name: place, address: { '@type': 'PostalAddress', addressCountry: country } },
-  attendee: { '@id': PERSON_ID }, ...extra,
+// The trips are past events Ashik attended. Google's event checks also ask for tickets (offers) and
+// performers, which don't apply to these; those are optional warnings, not errors.
+const IMG = (f: string) => `${SITE}/img/${f}`;
+const ev = (k: string, o: Record<string, unknown>) => ({
+  '@type': 'Event', '@id': id(k),
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  attendee: { '@id': PERSON_ID },
+  url: `${SITE}/#places`,
+  ...o,
 });
 const travel = [
-  ev('ev-darjeeling', 'Indo-Bangladesh Scouts Friendship Camp', '2024-02', 'Snow View campsite, Kurseong, Darjeeling', 'IN', { description: 'Ashik’s first time representing Bangladesh abroad.' }),
-  ev('ev-sirius', 'International Scientific Conference on Ecology and Climate Change', '2025-09', 'Sirius, Sochi', 'RU', { description: 'Represented Bangladesh, presented on environmental solutions and won an Outstanding Presentation Award.' }),
-  ev('ev-vietnam', 'Doing Good, a UWC short course', '2026-07', 'Da Nang and Hoi An', 'VN'),
+  ev('ev-darjeeling', {
+    name: 'Indo-Bangladesh Scouts Friendship Camp',
+    description: 'A friendship camp for scouts from India and Bangladesh at the Snow View campsite in Kurseong, Darjeeling. Md Ashikur Rahman’s first time representing Bangladesh abroad.',
+    startDate: '2024-02', endDate: '2024-02',
+    location: { '@type': 'Place', name: 'Snow View campsite, Kurseong', address: { '@type': 'PostalAddress', addressLocality: 'Darjeeling', addressRegion: 'West Bengal', addressCountry: 'IN' } },
+    image: [IMG('darj1-1200.webp'), IMG('darj2-900.webp')],
+  }),
+  ev('ev-sirius', {
+    name: 'International Olympiad on Climate Change and Environmental Issues',
+    alternateName: 'International Scientific Conference on Ecology and Climate Change',
+    description: 'An international olympiad and scientific conference on climate change and the environment. Md Ashikur Rahman represented Bangladesh, presented on environmental solutions and won an Outstanding Presentation Award.',
+    startDate: '2025-09-13', endDate: '2025-09-20',
+    location: { '@type': 'Place', name: 'Sirius Federal Territory', address: { '@type': 'PostalAddress', addressLocality: 'Sirius', addressRegion: 'Krasnodar Krai', addressCountry: 'RU' } },
+    image: [IMG('ioc-team-1200.webp'), IMG('flag-1000.webp'), IMG('buran-1200.webp')],
+    performer: { '@id': PERSON_ID },
+  }),
+  ev('ev-vietnam', {
+    name: 'Doing Good, a UWC short course',
+    description: 'A UWC short course in Da Nang and Hoi An where young people from many countries lived together and discussed what it really takes to change a community.',
+    startDate: '2026-07', endDate: '2026-07',
+    location: { '@type': 'Place', name: 'Da Nang and Hoi An', address: { '@type': 'PostalAddress', addressLocality: 'Da Nang', addressCountry: 'VN' } },
+    organizer: { '@type': 'Organization', name: 'UWC (United World Colleges)', url: 'https://www.uwc.org' },
+    image: [IMG('group-1400.webp'), IMG('boat-1200.webp'), IMG('hat-1000.webp')],
+  }),
 ];
 
 // ---------- the website ----------
@@ -169,7 +196,7 @@ export const website = {
 };
 
 // everything that describes Ashik, for the pages about him
-export const personGraph = [website, person, PORTRAIT, rajshahi, raredev, safeshare, eflow, slsn, bdoaa, uddhar, school, ...research];
+export const personGraph = [website, person, PORTRAIT, rajshahi, raredev, safeshare, eflow, slsn, bdoaa, uddhar, school, ...research, ...travel];
 // the light version for article and list pages
 export const baseGraph = [website, person, PORTRAIT, rajshahi, raredev, safeshare, eflow, slsn, bdoaa, uddhar, school];
 

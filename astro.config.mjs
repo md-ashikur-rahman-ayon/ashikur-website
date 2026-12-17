@@ -27,6 +27,10 @@ export default defineConfig({
             ['flag-1000.webp', 'Ashikur Rahman with the flag of Bangladesh at the climate conference in Sirius'],
             ['hat-1000.webp', 'Ashikur Rahman in Hoi An, Vietnam'],
             ['darj1-1200.webp', 'Ashikur Rahman in Darjeeling, India'],
+            ['darj2-900.webp', 'Ashikur Rahman at the Snow View scout campsite, Kurseong, Darjeeling'],
+            ['ioc-team-1200.webp', 'Ashikur Rahman with the Bangladesh team at the International Olympiad on Climate Change and Environmental Issues, Sirius, Russia, 2025'],
+            ['boat-1200.webp', 'Ashikur Rahman and friends on a boat in Hoi An, Vietnam'],
+            ['group-1400.webp', 'Ashikur Rahman with the Doing Good UWC short course group in Vietnam, 2026'],
           ],
           'https://ashikur.safeshare.co/about/': [
             ['hat-1000.webp', 'Ashikur Rahman (Ashik) in Hoi An, Vietnam'],
@@ -35,6 +39,7 @@ export default defineConfig({
         };
         const list = IMGS[item.url];
         if (list) item.img = list.map(([f, caption]) => ({ url: S + f, caption, title: caption }));
+        item.lastmod = new Date().toISOString();
         if (item.url === 'https://ashikur.safeshare.co/') item.priority = 1.0;
         else if (item.url.endsWith('/about/')) item.priority = 0.9;
         return item;
